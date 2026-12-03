@@ -199,7 +199,7 @@
     "director": {
       "department": "company",
       "profile": "claude-read-only",
-      "model": "claude-fable-5-1",
+      "model": "claude-opus-5-5",
       "effort": "high",
       "permissions": {
         "canCreateAgents": true,
