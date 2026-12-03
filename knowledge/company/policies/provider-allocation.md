@@ -20,7 +20,8 @@ Provider is configuration, not identity ([ADR-008](../../../docs/decisions/ADR-0
 |---|---|---|---|
 | `gameplay-programmer` | `claude_local` | `claude-fable-5-1` | `effort: high` (passed as `--effort`) |
 | `director` | `claude_local` | `claude-opus-5-5` | `effort: high` |
-| `game-designer`, `game-artist` | `claude_local` | `claude-sonnet-5-5` | `effort: high` |
+| `game-artist` | `claude_local` | `claude-fable-5-1` | `effort: medium` |
+| `game-designer` | `claude_local` | `claude-sonnet-5-5` | `effort: high` |
 | `producer`, `project-manager`, `qa-engineer`, `ui-designer` | `claude_local` | `claude-sonnet-5-5` | `effort: medium` |
 | `web-engineer` | `cursor` | `gpt-5.3-codex-high` | in the model id; the `cursor` adapter has no effort field |
 
@@ -31,6 +32,8 @@ Departures from the Board's first target, approved on 2026-11-21: Fable 5.2 is n
 **Fable only where it is needed (Board, 2026-12-03).** Fable is kept for the two roles where a mistake costs the most rework: `gameplay-programmer` (engine and physics code) and `director` (reviews every Task, so a missed defect sends work back a round). `game-designer` (documents, always reviewed by `director`) and `game-artist` (art reviewed by `director` each round) moved to `claude-sonnet-5-5` at high effort. Reason: cost and the shared 5-hour usage limit. On 2026-12-03 a single `game-artist` Fable run cost about 11.5 USD and stopped on that limit. Before this change the live `game-artist` had drifted to `claude-fable-5-1` at medium effort while this file and `agents.json` said Sonnet; the change brings the live config and the repo back in line.
 
 **`director` on Opus (Board, 2026-12-03, same day).** `director` reviews every Task, so it runs more often than any other Fable role. It moved to `claude-opus-5-5` at high effort: stronger than Sonnet for careful review, cheaper than Fable. Fable now runs only `gameplay-programmer`. Effort stays high only where the role reasons carefully on each run (`director`, `gameplay-programmer`, `game-designer`, `game-artist`); coordination and QA roles stay at medium.
+
+**`game-artist` back on Fable (Board, 2026-12-03, evening).** The live `game-artist` was found on `claude-fable-5-1` at medium effort again, set outside this repository, and the four rounds of the Tide Merge premium creature pilot (SOU-115) ran on it. The Board chose "Keep Fable" for art quality on the hand-authored SVG creatures. This file and `agents.json` now record `claude-fable-5-1` at medium effort for `game-artist`. The trade-off is cost and the shared 5-hour usage limit, which a Fable artist run hit on 2026-12-03. Fable now runs `gameplay-programmer` and `game-artist`.
 
 On 2026-11-04 (the earlier company `GAM`) Cursor ran only `qa` reviews, which often ended without a recorded decision (E5 in [task-contract.md](../standards/task-contract.md)). In Soucean, Cursor runs the two implementation roles; they have no allow list, an accepted risk until the authentication migration (implementation plan D-05).
 
