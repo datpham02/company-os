@@ -18,13 +18,16 @@ Provider is configuration, not identity ([ADR-008](../../../docs/decisions/ADR-0
 
 | Agents | Adapter | Model id | Effort |
 |---|---|---|---|
-| `director`, `game-designer`, `gameplay-programmer` | `claude_local` | `claude-fable-5-1` | `effort: high` (passed as `--effort`) |
-| `producer`, `project-manager`, `game-artist`, `qa-engineer`, `ui-designer` | `claude_local` | `claude-sonnet-5-5` | `effort: medium` |
+| `director`, `gameplay-programmer` | `claude_local` | `claude-fable-5-1` | `effort: high` (passed as `--effort`) |
+| `game-designer`, `game-artist` | `claude_local` | `claude-sonnet-5-5` | `effort: high` |
+| `producer`, `project-manager`, `qa-engineer`, `ui-designer` | `claude_local` | `claude-sonnet-5-5` | `effort: medium` |
 | `web-engineer` | `cursor` | `gpt-5.3-codex-high` | in the model id; the `cursor` adapter has no effort field |
 
 Departures from the Board's first target, approved on 2026-11-21: Fable 5.2 is not in the Paperclip 2026.1023.0 `claude_local` catalog, so Fable 5.1 is used; the Cursor account lists no "GPT-5.6 Codex", so the Codex line stays at 5.3 with High effort; `qa-engineer` and `ui-designer` stay on Claude Code, because a switch to `cursor` drops their Claude allow and deny lists (Paperclip keeps only adapter-agnostic keys on an adapter change). Whether the account can use each model is `UNVERIFIED` until each agent's first run (OQ-047).
 
 **`gameplay-programmer` moved to Claude Code (Board, 2026-11-28).** The Board paused both Cursor agents on 2026-11-23 after incident R3: part of the environment table reached run logs, and Cursor runs had no allow or deny list. That left all Deckbound gameplay work stalled. The Board chose "Move it to Claude". `gameplay-programmer` now uses the `claude-workspace-write` profile, the same allow and deny lists as the other code-writing roles, with `claude-fable-5-1` at high effort. Its extra rules are the Godot commands `qa-engineer` has, plus the Deckbound headless test runner. Its role instructions are unchanged (ADR-008). The cost: `gameplay-programmer` code reviewed by `qa-engineer` or `game-designer` is now same-provider, and Board approval stays the independent check. `web-engineer` stays on Cursor and stays paused.
+
+**Fable only where it is needed (Board, 2026-12-03).** Fable is kept for the two roles where a mistake costs the most rework: `gameplay-programmer` (engine and physics code) and `director` (reviews every Task, so a missed defect sends work back a round). `game-designer` (documents, always reviewed by `director`) and `game-artist` (art reviewed by `director` each round) moved to `claude-sonnet-5-5` at high effort. Reason: cost and the shared 5-hour usage limit. On 2026-12-03 a single `game-artist` Fable run cost about 11.5 USD and stopped on that limit. Before this change the live `game-artist` had drifted to `claude-fable-5-1` at medium effort while this file and `agents.json` said Sonnet; the change brings the live config and the repo back in line.
 
 On 2026-11-04 (the earlier company `GAM`) Cursor ran only `qa` reviews, which often ended without a recorded decision (E5 in [task-contract.md](../standards/task-contract.md)). In Soucean, Cursor runs the two implementation roles; they have no allow list, an accepted risk until the authentication migration (implementation plan D-05).
 
