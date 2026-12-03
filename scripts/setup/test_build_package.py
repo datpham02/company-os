@@ -115,7 +115,7 @@ class ReviewerPackage(unittest.TestCase):
         profiles, agents = conf["profiles"], conf["agents"]
         director = bp.adapter_block(profiles["claude-read-only"], agents["director"], conf["rules"], "SOU", "C:/ws",
                                     "agent")["config"]
-        self.assertEqual((director["model"], director["effort"]), ("claude-fable-5-1", "high"))
+        self.assertEqual((director["model"], director["effort"]), ("claude-opus-5-5", "high"))
         gp = bp.adapter_block(profiles["claude-workspace-write"], agents["gameplay-programmer"], conf["rules"], "SOU",
                               "C:/ws", "agent")["config"]
         self.assertEqual((gp["model"], gp["effort"]), ("claude-fable-5-1", "high"))
