@@ -118,7 +118,7 @@ class ReviewerPackage(unittest.TestCase):
         self.assertEqual((director["model"], director["effort"]), ("claude-opus-5-5", "high"))
         gp = bp.adapter_block(profiles["claude-workspace-write"], agents["gameplay-programmer"], conf["rules"], "SOU",
                               "C:/ws", "agent")["config"]
-        self.assertEqual((gp["model"], gp["effort"]), ("claude-fable-5-1", "high"))
+        self.assertEqual((gp["model"], gp["effort"]), ("claude-opus-5-5", "high"))
         we = bp.adapter_block(profiles["cursor-workspace-write"], agents["web-engineer"], conf["rules"], "SOU",
                               "C:/ws", "agent")["config"]
         self.assertEqual(we["model"], "gpt-5.3-codex-high")
