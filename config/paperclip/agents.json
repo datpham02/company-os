@@ -317,6 +317,7 @@
         "Bash(godot --headless --path . --quit)",
         "Bash(godot --headless --path . --scene res://tests/test_runner.tscn*)",
         "Bash(godot --headless --path . --script res://tests/run_tests.gd)",
+        "Bash(godot --headless --path . --export-debug Android build/tide-merge-debug.apk)",
         "Bash(godot --path . --write-movie .godot/* --quit-after *)",
         "Bash(godot_console --path . --windowed --scene res://tools/qa/qa_screenshot_runner.tscn --)",
         "Bash(bash tests/run_headless_tests.sh*)"
