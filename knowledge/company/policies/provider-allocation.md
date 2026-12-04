@@ -18,7 +18,7 @@ Provider is configuration, not identity ([ADR-008](../../../docs/decisions/ADR-0
 
 | Agents | Adapter | Model id | Effort |
 |---|---|---|---|
-| `gameplay-programmer` | `claude_local` | `claude-fable-5-1` | `effort: high` (passed as `--effort`) |
+| `gameplay-programmer` | `claude_local` | `claude-opus-5-5` (temporary, see below) | `effort: high` (passed as `--effort`) |
 | `director` | `claude_local` | `claude-opus-5-5` | `effort: high` |
 | `game-artist` | `claude_local` | `claude-fable-5-1` | `effort: medium` |
 | `game-designer` | `claude_local` | `claude-sonnet-5-5` | `effort: high` |
@@ -34,6 +34,8 @@ Departures from the Board's first target, approved on 2026-11-21: Fable 5.2 is n
 **`director` on Opus (Board, 2026-12-03, same day).** `director` reviews every Task, so it runs more often than any other Fable role. It moved to `claude-opus-5-5` at high effort: stronger than Sonnet for careful review, cheaper than Fable. Fable now runs only `gameplay-programmer`. Effort stays high only where the role reasons carefully on each run (`director`, `gameplay-programmer`, `game-designer`, `game-artist`); coordination and QA roles stay at medium.
 
 **`game-artist` back on Fable (Board, 2026-12-03, evening).** The live `game-artist` was found on `claude-fable-5-1` at medium effort again, set outside this repository, and the four rounds of the Tide Merge premium creature pilot (SOU-115) ran on it. The Board chose "Keep Fable" for art quality on the hand-authored SVG creatures. This file and `agents.json` now record `claude-fable-5-1` at medium effort for `game-artist`. The trade-off is cost and the shared 5-hour usage limit, which a Fable artist run hit on 2026-12-03. Fable now runs `gameplay-programmer` and `game-artist`.
+
+**`gameplay-programmer` on Opus until the Fable limit resets (Board, 2026-12-05).** The account's Fable usage limit was reached on 2026-12-05 and resets on 2026-12-09 at 02:00 (UTC+7); every `gameplay-programmer` run on Tide Merge SOU-128 failed with `provider_quota`. The Board chose "Switch to Opus 5.5" so the work continues: `claude-opus-5-5`, effort unchanged at high. This is temporary: moving back to `claude-fable-5-1` after the reset needs a Board decision and the same change in `agents.json`, this table and the live agent. `game-artist` stays on Fable and is subject to the same limit until the reset.
 
 On 2026-11-04 (the earlier company `GAM`) Cursor ran only `qa` reviews, which often ended without a recorded decision (E5 in [task-contract.md](../standards/task-contract.md)). In Soucean, Cursor runs the two implementation roles; they have no allow list, an accepted risk until the authentication migration (implementation plan D-05).
 

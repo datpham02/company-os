@@ -297,7 +297,7 @@
     "gameplay-programmer": {
       "department": "game",
       "profile": "claude-workspace-write",
-      "model": "claude-fable-5-1",
+      "model": "claude-opus-5-5",
       "effort": "high",
       "permissions": {
         "canCreateSkills": true
