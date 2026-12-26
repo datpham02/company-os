@@ -27,6 +27,9 @@ PR URL; Task acceptance criteria; Run summary with test results.
 6. **Board Operator** (or the author on its next heartbeat) moves the Task to `done` after the merge. The Task Branch MAY be deleted by GitHub's auto-delete setting.
 7. Task Workspace cleanup happens per the workspace owner's rules ([runtime-architecture.md §6](../../../docs/architecture/runtime-architecture.md#6-workspace-manager)).
 
+## When the reviewer cannot run the tests (`PROPOSED`, 2026-12-26)
+A verdict that relies on the author's test result is not an independent check. The reviewer says so in its verdict and quotes the refused command. Before asking for approval, the Board Operator then runs the full suite on the exact head commit and records the result in the Task, and corrects the command in the Task if that was the cause ([task-contract.md](../standards/task-contract.md#how-to-word-it-proposed-2026-12-26)). Game Tasks also follow [quality-loop.md](../../departments/game/workflows/quality-loop.md).
+
 ## Game asset Tasks
 Asset and asset-integration PRs follow the same steps. `qa` checks the asset against the Task's acceptance criteria and the artist's self-check, and routes findings by owner: the look of the asset → `game-artist`; engine-side behaviour, import, shaders, performance → `gameplay-programmer`; an unclear requirement → `game-designer` ([asset-production.md](../../departments/game/workflows/asset-production.md) step 9; rubric and finding format: [quality-rubric.md](../../departments/game/domain/art/quality-rubric.md)). `qa`'s role file does not carry this routing, so whoever writes the Task puts it in the description. The creator's self-check never replaces the review.
 

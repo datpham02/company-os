@@ -30,6 +30,7 @@ Design, build and ship original games of any genre the Board approves, with ever
 - Company workflows apply to every game Task ([index](../../company/workflows/README.md)).
 - [new-game-concept.md](workflows/new-game-concept.md): the game part of creating a project.
 - [asset-production.md](workflows/asset-production.md): asset request, research, exploration, critique and refinement, integration, QA and approval, with complexity lanes (`PROPOSED`, v2 2026-11-22).
+- [quality-loop.md](workflows/quality-loop.md): automatic play, UI checklist, pictures for approval, the two-round limit and the phone test (`PROPOSED`, 2026-12-26).
 
 ## Domain knowledge
 - [game-rules.md](domain/game-rules.md): originality, design authority, default hotspot files, review gates, art assets and the interim technical-art split.

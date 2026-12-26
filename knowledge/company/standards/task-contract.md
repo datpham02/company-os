@@ -58,6 +58,13 @@ Agent-created Tasks are created in `backlog`, **unassigned**, with the intended 
 
 **Creating or assigning a Task does not start it; only release does.** In the Paperclip skill, `create` always makes a `backlog` Task, `assign` keeps a `backlog` Task in `backlog` and refuses to hand over a started Task unless it is parked in `backlog` first, and `comment` and `wake --issue` refuse an unreleased Task, because Paperclip wakes the assignee on each of these. `release` is the only start gate and runs the WIP, read-only assignee and Write Set checks first. The Board Operator runs it, or the studio watchdog runs it on the Board's behalf for a Task whose description starts with the Board's line `Auto-release: approved by the Board <date>` once all its blockers are done ([ADR-023](../../../docs/decisions/ADR-023-watchdog-board-queue-and-auto-release.md)) ([the skill](../../../.claude/skills/paperclip/SKILL.md#start-gate-only-release-starts-a-task)). Not covered, because they bypass the skill: the Paperclip UI, the agents' MCP `create_task` (always `todo` or `blocked` and assigned, G-9, inheriting the run's workspace, G-10), `paperclip-issue-update.sh --status`, and direct API calls. The rules above stay the agents' own duty for those paths.
 
+### How to word it (`PROPOSED`, 2026-12-26)
+
+- **State the result the user should see, not the method.** A constraint on the method goes in only with its reason. On Tide Merge SOU-273 the Task said a message "may touch no level button at any scroll position"; the author obeyed, the list had to shrink, and the work was redone in SOU-274.
+- **Name a probable cause as probable.** Say what was measured and what is a guess.
+- **Copy test commands exactly from the assignee's and the reviewer's allowlists** in `config/paperclip/agents.json`. The permission layer refuses the same command with one extra flag. The Tide Merge Tasks asked for an extra `--audio-driver Dummy`: on SOU-273 `qa` reported that the flag was refused and ran the plain command; on SOU-274 and SOU-275 it could not run the suite and relied on the author's result (probably the same cause). Godot's `--headless` already uses the Dummy audio driver, so the flag is not needed there.
+- **For a visible change, attach or describe a picture of the wanted result** and let the Board see it before code is written, when more than one layout is possible.
+
 ## 3. Splitting work
 
 1. **Split by write set, not by role.** Tasks that may run at the same time MUST have disjoint write sets.
